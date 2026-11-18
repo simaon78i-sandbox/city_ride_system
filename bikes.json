@@ -3,7 +3,7 @@
     "bike_id": "B001",
     "model": "blahhhhhhhh",
     "bike_type": "Regular",
-    "hourly_price": 20,
+    "hourly_price": "700",
     "daily_price": 100,
     "is_available": true,
     "is_operational": false

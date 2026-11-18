@@ -67,12 +67,14 @@ class BikeManager:
             case "bike type":
                 self.update_bike(bike.bike_id,bike.model\
                     ,new_val,bike.hourly_price,bike.daily_price)
-            case "hourly_price":
+            case "hourly price":
                 self.update_bike(bike.bike_id,bike.model\
-                    ,bike.bike_type,bike.new_val,bike.daily_price)
-            case "daily_price":
+                    ,bike.bike_type,new_val,bike.daily_price)
+            case "daily price":
                 self.update_bike(bike.bike_id,bike.model\
-                    ,bike.bike_type,bike.hourly_price,bike.new_val)
+                    ,bike.bike_type,bike.hourly_price,new_val)
+            case _:
+                print("wrong choice! ")
 
     def add_bike(self,model,bike_type,hourly_price,daily_price):
         try:
