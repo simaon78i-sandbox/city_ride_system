@@ -35,19 +35,19 @@ class CityRide:
         return total_fee
 
     
-    def most_rented_costumer(self):
-        costumer_rank = {}
+    def most_rented_customer(self):
+        customer_rank = {}
         rents = self.rental_manager.rental_lst
         for rent in rents:
-            costumer_rank[rent.costumer_name] =1 + costumer_rank.get(rent.costumer_name,0) 
-        return max(costumer_rank.items(),key=lambda c:c[1])[0]
+            customer_rank[rent.customer_name] =1 + customer_rank.get(rent.customer_name,0) 
+        return max(customer_rank.items(),key=lambda c:c[1])
 
     def most_rented_bike(self):
         bike_rank = {}
         rents = self.rental_manager.rental_lst
         for rent in rents:
             bike_rank[rent.bike_id] =1 + bike_rank.get(rent.bike_id,0) 
-        return max(bike_rank.items(),key=lambda b:b[1])[0]
+        return max(bike_rank.items(),key=lambda b:b[1])
         
     def rental_price_avg(self):
         rents = self.rental_manager.rental_lst
