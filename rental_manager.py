@@ -27,8 +27,7 @@ class RentalManager:
                 print("bike are not available! ")
                 return
         try:
-            bike = self.find_bike(bike_id)
-            Validations.validate_bike_active_and_working(bike)
+            Validations.validate_bike_active_and_working(self.find_bike(bike_id))
         except ValueError as e:
             print(f"error:{e}")
             return
