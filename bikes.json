@@ -57,8 +57,44 @@
     "bike_id": "B007",
     "model": "blah",
     "bike_type": "Electric",
-    "hourly_price": "10",
-    "daily_price": "100",
+    "hourly_price": 10,
+    "daily_price": 100,
+    "is_available": true,
+    "is_operational": true
+  },
+  {
+    "bike_id": "B008",
+    "model": "llk",
+    "bike_type": "Electric",
+    "hourly_price": 20,
+    "daily_price": 200,
+    "is_available": false,
+    "is_operational": true
+  },
+  {
+    "bike_id": "B009",
+    "model": "hjjkjh",
+    "bike_type": "Electric",
+    "hourly_price": 250,
+    "daily_price": 700,
+    "is_available": true,
+    "is_operational": true
+  },
+  {
+    "bike_id": "B010",
+    "model": "gt",
+    "bike_type": "Electric",
+    "hourly_price": 20,
+    "daily_price": 2233,
+    "is_available": true,
+    "is_operational": true
+  },
+  {
+    "bike_id": "B011",
+    "model": "gt",
+    "bike_type": "Electric",
+    "hourly_price": 20,
+    "daily_price": 220,
     "is_available": true,
     "is_operational": true
   }

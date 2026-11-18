@@ -32,11 +32,11 @@ class RentalManager:
             print(f"error:{e}")
             return
         else:
+            bike = self.find_bike(bike_id)
             price = self.price_executive.calculate_rent_price(bike,start_datetime,expected_datetime)
             new_rental = Rental(self.get_next_rental_id(),costumer_name,bike_id,start_datetime\
                     ,expected_datetime,"",price,0,"Active")
             self.rental_lst.append(new_rental)
-            bike = self.find_bike(bike_id)
             self.bikes_lst[self.bikes_lst.index(bike)].set_available(False)
             DataManager.write_into_file("bikes.json",self.bikes_lst)
             DataManager.write_into_file("rentals.json",self.rental_lst)
@@ -97,6 +97,8 @@ class RentalManager:
             return
         right_now = datetime.datetime.now()
         rent = self.find_rental(rent_id)
+        if not rent:
+            return
         rent_idx = self.rental_lst.index(rent)
         rent.actual_return_datetime=right_now
         if right_now>rent.expected_return_datetime:

@@ -68,11 +68,21 @@ class BikeManager:
                 self.update_bike(bike.bike_id,bike.model\
                     ,new_val,bike.hourly_price,bike.daily_price)
             case "hourly price":
+                try:
+                    Validations.validate_price(new_val)
+                except ValueError as e:
+                    print(f"error:{e}")
+                    return
                 self.update_bike(bike.bike_id,bike.model\
-                    ,bike.bike_type,new_val,bike.daily_price)
+                    ,bike.bike_type,int(new_val),bike.daily_price)
             case "daily price":
+                try:
+                    Validations.validate_price(new_val)
+                except ValueError as e:
+                    print(f"error:{e}")
+                    return
                 self.update_bike(bike.bike_id,bike.model\
-                    ,bike.bike_type,bike.hourly_price,new_val)
+                    ,bike.bike_type,bike.hourly_price,int(new_val))
             case _:
                 print("wrong choice! ")
 
@@ -86,7 +96,7 @@ class BikeManager:
             print(f"error:{e}")
         else:
             new_bike = Bike(self.get_next_bike_id(),
-                model,bike_type,hourly_price,daily_price,True,True)
+                model,bike_type,int(hourly_price),int(daily_price),True,True)
             self.bikes.append(new_bike)
             DataManager.write_into_file("bikes.json",self.bikes)
     
